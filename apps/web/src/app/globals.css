@@ -522,3 +522,8 @@ section[data-reveal].in article.card:nth-child(n+6) { animation-delay: .35s; }
   .scroll-progress { display: none; }
   .beam-border::before { animation: none; }
 }
+
+/* Small phones (under 352px): keep the header inside the screen. */
+@media (max-width: 22rem) { .nav-wrap { gap: 8px; padding-inline: 10px; } .nav-wrap > .ml-auto { gap: 4px; } }
+/* Touch-sized buttons on the site map */
+.dir-head button { min-height: 44px; }
