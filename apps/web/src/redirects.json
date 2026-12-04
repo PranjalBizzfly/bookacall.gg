@@ -1,0 +1,1257 @@
+[
+ {
+  "source": "/about",
+  "destination": "/marketing/about-bookacall",
+  "permanent": true
+ },
+ {
+  "source": "/product",
+  "destination": "/marketing/product-overview",
+  "permanent": true
+ },
+ {
+  "source": "/how-it-works",
+  "destination": "/marketing/how-bookacall-works",
+  "permanent": true
+ },
+ {
+  "source": "/features",
+  "destination": "/marketing/features-overview",
+  "permanent": true
+ },
+ {
+  "source": "/customer-experience",
+  "destination": "/marketing/customer-booking-experience",
+  "permanent": true
+ },
+ {
+  "source": "/demo",
+  "destination": "/marketing/interactive-product-demo",
+  "permanent": true
+ },
+ {
+  "source": "/for-businesses",
+  "destination": "/marketing/bookacall-for-businesses",
+  "permanent": true
+ },
+ {
+  "source": "/for-professionals",
+  "destination": "/marketing/bookacall-for-professionals",
+  "permanent": true
+ },
+ {
+  "source": "/contact",
+  "destination": "/marketing/contact-us",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/founders",
+  "destination": "/solutions/bookacall-for-founders",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/ceos",
+  "destination": "/solutions/bookacall-for-ceos",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/entrepreneurs",
+  "destination": "/solutions/bookacall-for-entrepreneurs",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/business-owners",
+  "destination": "/solutions/bookacall-for-business-owners",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/consultants",
+  "destination": "/solutions/bookacall-for-consultants",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/coaches",
+  "destination": "/solutions/bookacall-for-coaches",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/mentors",
+  "destination": "/solutions/bookacall-for-mentors",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/advisors",
+  "destination": "/solutions/bookacall-for-advisors",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/leadership-teams",
+  "destination": "/solutions/bookacall-for-leadership-teams",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/employees",
+  "destination": "/solutions/bookacall-for-employees",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/freelancers",
+  "destination": "/solutions/bookacall-for-freelancers",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/agencies",
+  "destination": "/solutions/bookacall-for-agencies",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/startups",
+  "destination": "/solutions/bookacall-for-startups",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/enterprises",
+  "destination": "/solutions/bookacall-for-enterprises",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/marketing-consultants",
+  "destination": "/solutions/bookacall-for-marketing-consultants",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/business-strategists",
+  "destination": "/solutions/bookacall-for-business-strategists",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/technology-consultants",
+  "destination": "/solutions/bookacall-for-technology-consultants",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/software-developers",
+  "destination": "/solutions/bookacall-for-software-developers",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/ai-consultants",
+  "destination": "/solutions/bookacall-for-ai-consultants",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/career-mentors",
+  "destination": "/solutions/bookacall-for-career-mentors",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/executive-coaches",
+  "destination": "/solutions/bookacall-for-executive-coaches",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/financial-advisors",
+  "destination": "/solutions/bookacall-for-financial-advisors",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/management-consultants",
+  "destination": "/solutions/bookacall-for-management-consultants",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/product-consultants",
+  "destination": "/solutions/bookacall-for-product-consultants",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/design-consultants",
+  "destination": "/solutions/bookacall-for-design-consultants",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/hr-consultants",
+  "destination": "/solutions/bookacall-for-hr-consultants",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/sales-consultants",
+  "destination": "/solutions/bookacall-for-sales-consultants",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/startup-mentors",
+  "destination": "/solutions/bookacall-for-startup-mentors",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/leadership-coaches",
+  "destination": "/solutions/bookacall-for-leadership-coaches",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/business-mentorship",
+  "destination": "/solutions/bookacall-for-business-mentorship",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/personal-mentorship",
+  "destination": "/solutions/bookacall-for-personal-mentorship",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/strategy-sessions",
+  "destination": "/solutions/bookacall-for-strategy-sessions",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/technical-consultations",
+  "destination": "/solutions/bookacall-for-technical-consultations",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/investment-discussions",
+  "destination": "/solutions/bookacall-for-investment-discussions",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/professional-guidance",
+  "destination": "/solutions/bookacall-for-professional-guidance",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/online-coaching",
+  "destination": "/solutions/bookacall-for-online-coaching",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/knowledge-monetization",
+  "destination": "/solutions/bookacall-for-knowledge-monetization",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/expert-consultations",
+  "destination": "/solutions/bookacall-for-expert-consultations",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/professional-services",
+  "destination": "/solutions/bookacall-for-professional-services",
+  "permanent": true
+ },
+ {
+  "source": "/solutions/independent-professionals",
+  "destination": "/solutions/bookacall-for-independent-professionals",
+  "permanent": true
+ },
+ {
+  "source": "/signup",
+  "destination": "/application/sign-up",
+  "permanent": true
+ },
+ {
+  "source": "/signup/google",
+  "destination": "/application/google-sign-up",
+  "permanent": true
+ },
+ {
+  "source": "/verify-email",
+  "destination": "/application/email-verification",
+  "permanent": true
+ },
+ {
+  "source": "/activate",
+  "destination": "/application/account-activation",
+  "permanent": true
+ },
+ {
+  "source": "/onboarding/consultant",
+  "destination": "/application/consultant-onboarding",
+  "permanent": true
+ },
+ {
+  "source": "/onboarding/company",
+  "destination": "/application/company-onboarding",
+  "permanent": true
+ },
+ {
+  "source": "/onboarding/profile",
+  "destination": "/application/create-consultant-profile",
+  "permanent": true
+ },
+ {
+  "source": "/onboarding/service",
+  "destination": "/application/create-consultation-service",
+  "permanent": true
+ },
+ {
+  "source": "/onboarding/calendar",
+  "destination": "/application/connect-calendar",
+  "permanent": true
+ },
+ {
+  "source": "/onboarding/payments",
+  "destination": "/application/connect-payment-gateway",
+  "permanent": true
+ },
+ {
+  "source": "/dashboard",
+  "destination": "/application/dashboard-entry",
+  "permanent": true
+ },
+ {
+  "source": "/about/mission-vision",
+  "destination": "/about-us/mission-and-vision",
+  "permanent": true
+ },
+ {
+  "source": "/about/values",
+  "destination": "/about-us/our-values",
+  "permanent": true
+ },
+ {
+  "source": "/about/team",
+  "destination": "/about-us/our-team",
+  "permanent": true
+ },
+ {
+  "source": "/about/locations",
+  "destination": "/about-us/our-locations",
+  "permanent": true
+ },
+ {
+  "source": "/about/awards",
+  "destination": "/about-us/awards-and-recognition",
+  "permanent": true
+ },
+ {
+  "source": "/case-studies",
+  "destination": "/customers/case-studies-hub",
+  "permanent": true
+ },
+ {
+  "source": "/success-stories",
+  "destination": "/customers/success-stories-hub",
+  "permanent": true
+ },
+ {
+  "source": "/blog",
+  "destination": "/library/company-blog",
+  "permanent": true
+ },
+ {
+  "source": "/vendors/requirements",
+  "destination": "/partnerships/vendor-requirements",
+  "permanent": true
+ },
+ {
+  "source": "/vendors/policies",
+  "destination": "/partnerships/vendor-policies",
+  "permanent": true
+ },
+ {
+  "source": "/affiliates/join",
+  "destination": "/partnerships/join-as-an-affiliate",
+  "permanent": true
+ },
+ {
+  "source": "/affiliates/terms",
+  "destination": "/partnerships/affiliate-terms",
+  "permanent": true
+ },
+ {
+  "source": "/csr",
+  "destination": "/corporate/social-responsibility",
+  "permanent": true
+ },
+ {
+  "source": "/trust",
+  "destination": "/trust-center",
+  "permanent": true
+ },
+ {
+  "source": "/trust/security",
+  "destination": "/trust-center/security-practices",
+  "permanent": true
+ },
+ {
+  "source": "/trust/privacy",
+  "destination": "/trust-center/privacy-practices",
+  "permanent": true
+ },
+ {
+  "source": "/speak-up/ethics",
+  "destination": "/feedback-and-speak-up/ethics-concerns",
+  "permanent": true
+ },
+ {
+  "source": "/speak-up/workplace",
+  "destination": "/feedback-and-speak-up/workplace-concerns",
+  "permanent": true
+ },
+ {
+  "source": "/speak-up/whistleblower",
+  "destination": "/feedback-and-speak-up/whistleblower-procedure",
+  "permanent": true
+ },
+ {
+  "source": "/support/faq",
+  "destination": "/support/support-faq",
+  "permanent": true
+ },
+ {
+  "source": "/support/contact",
+  "destination": "/support/contact-support",
+  "permanent": true
+ },
+ {
+  "source": "/contact/sales",
+  "destination": "/contact/contact-sales",
+  "permanent": true
+ },
+ {
+  "source": "/contact/media",
+  "destination": "/contact/media-enquiries",
+  "permanent": true
+ },
+ {
+  "source": "/contact/partners",
+  "destination": "/contact/partnership-enquiries",
+  "permanent": true
+ },
+ {
+  "source": "/contact/locations",
+  "destination": "/contact/contact-by-location",
+  "permanent": true
+ },
+ {
+  "source": "/legal/terms",
+  "destination": "/legal/terms-and-conditions",
+  "permanent": true
+ },
+ {
+  "source": "/legal/privacy",
+  "destination": "/legal/privacy-policy",
+  "permanent": true
+ },
+ {
+  "source": "/legal/cookies",
+  "destination": "/legal/cookie-policy",
+  "permanent": true
+ },
+ {
+  "source": "/legal/notices",
+  "destination": "/legal/legal-notices",
+  "permanent": true
+ },
+ {
+  "source": "/legal/dpa",
+  "destination": "/legal/data-processing-agreement",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/account",
+  "destination": "/customer-ecosystem/account-centre",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/portal",
+  "destination": "/customer-ecosystem/customer-portal",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/support",
+  "destination": "/customer-ecosystem/support-desk",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/billing",
+  "destination": "/customer-ecosystem/billing-centre",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/onboarding",
+  "destination": "/customer-ecosystem/onboarding-hub",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/feedback",
+  "destination": "/customer-ecosystem/product-feedback",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/partners",
+  "destination": "/business-ecosystem/partner-portal",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/vendors",
+  "destination": "/business-ecosystem/vendor-portal",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/affiliates",
+  "destination": "/business-ecosystem/affiliate-portal",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/resellers",
+  "destination": "/business-ecosystem/reseller-portal",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/docs",
+  "destination": "/technology-ecosystem/documentation",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/status",
+  "destination": "/technology-ecosystem/service-status",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/integrations",
+  "destination": "/technology-ecosystem/integrations-hub",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/careers",
+  "destination": "/corporate-ecosystem/careers-portal",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/trust",
+  "destination": "/corporate-ecosystem/trust-portal",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/media",
+  "destination": "/corporate-ecosystem/media-portal",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/investors",
+  "destination": "/corporate-ecosystem/investor-portal",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/sustainability",
+  "destination": "/corporate-ecosystem/sustainability-portal",
+  "permanent": true
+ },
+ {
+  "source": "/deals/black-friday",
+  "destination": "/deals/black-friday-deals",
+  "permanent": true
+ },
+ {
+  "source": "/deals/cyber-monday",
+  "destination": "/deals/cyber-monday-deals",
+  "permanent": true
+ },
+ {
+  "source": "/deals/11-11-singles-day",
+  "destination": "/deals/11-11-singles-day-deals",
+  "permanent": true
+ },
+ {
+  "source": "/deals/christmas",
+  "destination": "/deals/christmas-deals",
+  "permanent": true
+ },
+ {
+  "source": "/deals/new-year",
+  "destination": "/deals/new-year-deals",
+  "permanent": true
+ },
+ {
+  "source": "/deals/boxing-day",
+  "destination": "/deals/boxing-day-deals",
+  "permanent": true
+ },
+ {
+  "source": "/deals/easter",
+  "destination": "/deals/easter-deals",
+  "permanent": true
+ },
+ {
+  "source": "/deals/valentines-day",
+  "destination": "/deals/valentines-day-deals",
+  "permanent": true
+ },
+ {
+  "source": "/deals/anniversary",
+  "destination": "/deals/anniversary-offers",
+  "permanent": true
+ },
+ {
+  "source": "/deals/startup-small-business",
+  "destination": "/deals/startup-and-small-business",
+  "permanent": true
+ },
+ {
+  "source": "/deals/halloween",
+  "destination": "/deals/halloween-deals",
+  "permanent": true
+ },
+ {
+  "source": "/about-bookacall",
+  "destination": "/marketing/about-bookacall",
+  "permanent": true
+ },
+ {
+  "source": "/product-overview",
+  "destination": "/marketing/product-overview",
+  "permanent": true
+ },
+ {
+  "source": "/how-bookacall-works",
+  "destination": "/marketing/how-bookacall-works",
+  "permanent": true
+ },
+ {
+  "source": "/features-overview",
+  "destination": "/marketing/features-overview",
+  "permanent": true
+ },
+ {
+  "source": "/benefits",
+  "destination": "/marketing/benefits",
+  "permanent": true
+ },
+ {
+  "source": "/why-bookacall",
+  "destination": "/marketing/why-bookacall",
+  "permanent": true
+ },
+ {
+  "source": "/use-cases",
+  "destination": "/marketing/use-cases",
+  "permanent": true
+ },
+ {
+  "source": "/customer-booking-experience",
+  "destination": "/marketing/customer-booking-experience",
+  "permanent": true
+ },
+ {
+  "source": "/consultant-experience",
+  "destination": "/marketing/consultant-experience",
+  "permanent": true
+ },
+ {
+  "source": "/paid-consultation-platform",
+  "destination": "/marketing/paid-consultation-platform",
+  "permanent": true
+ },
+ {
+  "source": "/calendar-booking-platform",
+  "destination": "/marketing/calendar-booking-platform",
+  "permanent": true
+ },
+ {
+  "source": "/meeting-scheduling-platform",
+  "destination": "/marketing/meeting-scheduling-platform",
+  "permanent": true
+ },
+ {
+  "source": "/consultation-monetization",
+  "destination": "/marketing/consultation-monetization",
+  "permanent": true
+ },
+ {
+  "source": "/online-booking-software",
+  "destination": "/marketing/online-booking-software",
+  "permanent": true
+ },
+ {
+  "source": "/product-tour",
+  "destination": "/marketing/product-tour",
+  "permanent": true
+ },
+ {
+  "source": "/interactive-product-demo",
+  "destination": "/marketing/interactive-product-demo",
+  "permanent": true
+ },
+ {
+  "source": "/bookacall-for-businesses",
+  "destination": "/marketing/bookacall-for-businesses",
+  "permanent": true
+ },
+ {
+  "source": "/bookacall-for-professionals",
+  "destination": "/marketing/bookacall-for-professionals",
+  "permanent": true
+ },
+ {
+  "source": "/contact-us",
+  "destination": "/marketing/contact-us",
+  "permanent": true
+ },
+ {
+  "source": "/trust/security-overview",
+  "destination": "/trust-and-support/security-overview",
+  "permanent": true
+ },
+ {
+  "source": "/trust/privacy-overview",
+  "destination": "/trust-and-support/privacy-overview",
+  "permanent": true
+ },
+ {
+  "source": "/trust/data-protection",
+  "destination": "/trust-and-support/data-protection",
+  "permanent": true
+ },
+ {
+  "source": "/trust/multi-tenant-security",
+  "destination": "/trust-and-support/multi-tenant-security",
+  "permanent": true
+ },
+ {
+  "source": "/trust/role-based-security",
+  "destination": "/trust-and-support/role-based-security",
+  "permanent": true
+ },
+ {
+  "source": "/trust/payment-security",
+  "destination": "/trust-and-support/payment-security",
+  "permanent": true
+ },
+ {
+  "source": "/trust/calendar-data-security",
+  "destination": "/trust-and-support/calendar-data-security",
+  "permanent": true
+ },
+ {
+  "source": "/trust/meeting-link-security",
+  "destination": "/trust-and-support/meeting-link-security",
+  "permanent": true
+ },
+ {
+  "source": "/trust/account-security",
+  "destination": "/trust-and-support/account-security",
+  "permanent": true
+ },
+ {
+  "source": "/trust/authentication",
+  "destination": "/trust-and-support/authentication",
+  "permanent": true
+ },
+ {
+  "source": "/trust/google-oauth",
+  "destination": "/trust-and-support/google-oauth",
+  "permanent": true
+ },
+ {
+  "source": "/trust/multi-factor-authentication",
+  "destination": "/trust-and-support/multi-factor-authentication",
+  "permanent": true
+ },
+ {
+  "source": "/trust/audit-logs",
+  "destination": "/trust-and-support/audit-logs",
+  "permanent": true
+ },
+ {
+  "source": "/trust/compliance-overview",
+  "destination": "/trust-and-support/compliance-overview",
+  "permanent": true
+ },
+ {
+  "source": "/trust/data-management",
+  "destination": "/trust-and-support/data-management",
+  "permanent": true
+ },
+ {
+  "source": "/trust/customer-support",
+  "destination": "/trust-and-support/customer-support",
+  "permanent": true
+ },
+ {
+  "source": "/trust/help-center",
+  "destination": "/trust-and-support/help-center",
+  "permanent": true
+ },
+ {
+  "source": "/trust/faqs",
+  "destination": "/trust-and-support/faqs",
+  "permanent": true
+ },
+ {
+  "source": "/trust/troubleshooting",
+  "destination": "/trust-and-support/troubleshooting",
+  "permanent": true
+ },
+ {
+  "source": "/trust/system-status",
+  "destination": "/trust-and-support/system-status",
+  "permanent": true
+ },
+ {
+  "source": "/sign-up",
+  "destination": "/application/sign-up",
+  "permanent": true
+ },
+ {
+  "source": "/login",
+  "destination": "/application/login",
+  "permanent": true
+ },
+ {
+  "source": "/signup/google-sign-up",
+  "destination": "/application/google-sign-up",
+  "permanent": true
+ },
+ {
+  "source": "/forgot-password",
+  "destination": "/application/forgot-password",
+  "permanent": true
+ },
+ {
+  "source": "/reset-password",
+  "destination": "/application/reset-password",
+  "permanent": true
+ },
+ {
+  "source": "/email-verification",
+  "destination": "/application/email-verification",
+  "permanent": true
+ },
+ {
+  "source": "/account-activation",
+  "destination": "/application/account-activation",
+  "permanent": true
+ },
+ {
+  "source": "/onboarding",
+  "destination": "/application/onboarding",
+  "permanent": true
+ },
+ {
+  "source": "/onboarding/consultant-onboarding",
+  "destination": "/application/consultant-onboarding",
+  "permanent": true
+ },
+ {
+  "source": "/onboarding/company-onboarding",
+  "destination": "/application/company-onboarding",
+  "permanent": true
+ },
+ {
+  "source": "/onboarding/create-consultant-profile",
+  "destination": "/application/create-consultant-profile",
+  "permanent": true
+ },
+ {
+  "source": "/onboarding/create-consultation-service",
+  "destination": "/application/create-consultation-service",
+  "permanent": true
+ },
+ {
+  "source": "/onboarding/connect-calendar",
+  "destination": "/application/connect-calendar",
+  "permanent": true
+ },
+ {
+  "source": "/onboarding/connect-payment-gateway",
+  "destination": "/application/connect-payment-gateway",
+  "permanent": true
+ },
+ {
+  "source": "/dashboard-entry",
+  "destination": "/application/dashboard-entry",
+  "permanent": true
+ },
+ {
+  "source": "/about/our-story",
+  "destination": "/about-us/our-story",
+  "permanent": true
+ },
+ {
+  "source": "/about/mission-and-vision",
+  "destination": "/about-us/mission-and-vision",
+  "permanent": true
+ },
+ {
+  "source": "/about/our-values",
+  "destination": "/about-us/our-values",
+  "permanent": true
+ },
+ {
+  "source": "/about/leadership",
+  "destination": "/about-us/leadership",
+  "permanent": true
+ },
+ {
+  "source": "/about/our-team",
+  "destination": "/about-us/our-team",
+  "permanent": true
+ },
+ {
+  "source": "/about/our-locations",
+  "destination": "/about-us/our-locations",
+  "permanent": true
+ },
+ {
+  "source": "/about/awards-and-recognition",
+  "destination": "/about-us/awards-and-recognition",
+  "permanent": true
+ },
+ {
+  "source": "/products",
+  "destination": "/offerings/products",
+  "permanent": true
+ },
+ {
+  "source": "/services",
+  "destination": "/offerings/services",
+  "permanent": true
+ },
+ {
+  "source": "/solutions",
+  "destination": "/offerings/solutions",
+  "permanent": true
+ },
+ {
+  "source": "/industries",
+  "destination": "/offerings/industries",
+  "permanent": true
+ },
+ {
+  "source": "/case-studies-hub",
+  "destination": "/customers/case-studies-hub",
+  "permanent": true
+ },
+ {
+  "source": "/testimonials",
+  "destination": "/customers/testimonials",
+  "permanent": true
+ },
+ {
+  "source": "/success-stories-hub",
+  "destination": "/customers/success-stories-hub",
+  "permanent": true
+ },
+ {
+  "source": "/company-blog",
+  "destination": "/library/company-blog",
+  "permanent": true
+ },
+ {
+  "source": "/insights",
+  "destination": "/library/insights",
+  "permanent": true
+ },
+ {
+  "source": "/guides",
+  "destination": "/library/guides",
+  "permanent": true
+ },
+ {
+  "source": "/reports",
+  "destination": "/library/reports",
+  "permanent": true
+ },
+ {
+  "source": "/whitepapers",
+  "destination": "/library/whitepapers",
+  "permanent": true
+ },
+ {
+  "source": "/webinars",
+  "destination": "/library/webinars",
+  "permanent": true
+ },
+ {
+  "source": "/events",
+  "destination": "/library/events",
+  "permanent": true
+ },
+ {
+  "source": "/partners",
+  "destination": "/partnerships/partners",
+  "permanent": true
+ },
+ {
+  "source": "/partners/become-a-partner",
+  "destination": "/partnerships/become-a-partner",
+  "permanent": true
+ },
+ {
+  "source": "/partners/find-a-partner",
+  "destination": "/partnerships/find-a-partner",
+  "permanent": true
+ },
+ {
+  "source": "/vendors",
+  "destination": "/partnerships/vendors",
+  "permanent": true
+ },
+ {
+  "source": "/vendors/become-a-vendor",
+  "destination": "/partnerships/become-a-vendor",
+  "permanent": true
+ },
+ {
+  "source": "/vendors/vendor-requirements",
+  "destination": "/partnerships/vendor-requirements",
+  "permanent": true
+ },
+ {
+  "source": "/vendors/vendor-policies",
+  "destination": "/partnerships/vendor-policies",
+  "permanent": true
+ },
+ {
+  "source": "/affiliates",
+  "destination": "/partnerships/affiliates",
+  "permanent": true
+ },
+ {
+  "source": "/affiliates/join-as-an-affiliate",
+  "destination": "/partnerships/join-as-an-affiliate",
+  "permanent": true
+ },
+ {
+  "source": "/affiliates/affiliate-terms",
+  "destination": "/partnerships/affiliate-terms",
+  "permanent": true
+ },
+ {
+  "source": "/careers",
+  "destination": "/corporate/careers",
+  "permanent": true
+ },
+ {
+  "source": "/news",
+  "destination": "/corporate/news",
+  "permanent": true
+ },
+ {
+  "source": "/media",
+  "destination": "/corporate/media",
+  "permanent": true
+ },
+ {
+  "source": "/investors",
+  "destination": "/corporate/investors",
+  "permanent": true
+ },
+ {
+  "source": "/sustainability",
+  "destination": "/corporate/sustainability",
+  "permanent": true
+ },
+ {
+  "source": "/esg",
+  "destination": "/corporate/esg",
+  "permanent": true
+ },
+ {
+  "source": "/social-responsibility",
+  "destination": "/corporate/social-responsibility",
+  "permanent": true
+ },
+ {
+  "source": "/governance",
+  "destination": "/corporate/governance",
+  "permanent": true
+ },
+ {
+  "source": "/trust/security-practices",
+  "destination": "/trust-center/security-practices",
+  "permanent": true
+ },
+ {
+  "source": "/trust/privacy-practices",
+  "destination": "/trust-center/privacy-practices",
+  "permanent": true
+ },
+ {
+  "source": "/trust/compliance",
+  "destination": "/trust-center/compliance",
+  "permanent": true
+ },
+ {
+  "source": "/trust/certifications",
+  "destination": "/trust-center/certifications",
+  "permanent": true
+ },
+ {
+  "source": "/trust/responsible-disclosure",
+  "destination": "/trust-center/responsible-disclosure",
+  "permanent": true
+ },
+ {
+  "source": "/feedback",
+  "destination": "/feedback-and-speak-up/feedback",
+  "permanent": true
+ },
+ {
+  "source": "/feedback/complaints",
+  "destination": "/feedback-and-speak-up/complaints",
+  "permanent": true
+ },
+ {
+  "source": "/speak-up",
+  "destination": "/feedback-and-speak-up/speak-up",
+  "permanent": true
+ },
+ {
+  "source": "/speak-up/anonymous-report",
+  "destination": "/feedback-and-speak-up/anonymous-report",
+  "permanent": true
+ },
+ {
+  "source": "/speak-up/ethics-concerns",
+  "destination": "/feedback-and-speak-up/ethics-concerns",
+  "permanent": true
+ },
+ {
+  "source": "/speak-up/workplace-concerns",
+  "destination": "/feedback-and-speak-up/workplace-concerns",
+  "permanent": true
+ },
+ {
+  "source": "/speak-up/whistleblower-procedure",
+  "destination": "/feedback-and-speak-up/whistleblower-procedure",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/account-centre",
+  "destination": "/customer-ecosystem/account-centre",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/customer-portal",
+  "destination": "/customer-ecosystem/customer-portal",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/support-desk",
+  "destination": "/customer-ecosystem/support-desk",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/community",
+  "destination": "/customer-ecosystem/community",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/academy",
+  "destination": "/customer-ecosystem/academy",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/billing-centre",
+  "destination": "/customer-ecosystem/billing-centre",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/onboarding-hub",
+  "destination": "/customer-ecosystem/onboarding-hub",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/product-feedback",
+  "destination": "/customer-ecosystem/product-feedback",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/partner-portal",
+  "destination": "/business-ecosystem/partner-portal",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/vendor-portal",
+  "destination": "/business-ecosystem/vendor-portal",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/affiliate-portal",
+  "destination": "/business-ecosystem/affiliate-portal",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/reseller-portal",
+  "destination": "/business-ecosystem/reseller-portal",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/marketplace",
+  "destination": "/business-ecosystem/marketplace",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/procurement",
+  "destination": "/business-ecosystem/procurement",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/developers",
+  "destination": "/technology-ecosystem/developers",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/documentation",
+  "destination": "/technology-ecosystem/documentation",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/api",
+  "destination": "/technology-ecosystem/api",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/service-status",
+  "destination": "/technology-ecosystem/service-status",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/integrations-hub",
+  "destination": "/technology-ecosystem/integrations-hub",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/sandbox",
+  "destination": "/technology-ecosystem/sandbox",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/labs",
+  "destination": "/technology-ecosystem/labs",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/changelog",
+  "destination": "/technology-ecosystem/changelog",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/careers-portal",
+  "destination": "/corporate-ecosystem/careers-portal",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/trust-portal",
+  "destination": "/corporate-ecosystem/trust-portal",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/media-portal",
+  "destination": "/corporate-ecosystem/media-portal",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/investor-portal",
+  "destination": "/corporate-ecosystem/investor-portal",
+  "permanent": true
+ },
+ {
+  "source": "/ecosystem/sustainability-portal",
+  "destination": "/corporate-ecosystem/sustainability-portal",
+  "permanent": true
+ }
+]

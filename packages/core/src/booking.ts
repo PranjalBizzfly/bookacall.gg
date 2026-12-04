@@ -1,0 +1,26 @@
+export const BOOKING_STATUSES = [
+  "DRAFT", "SLOT_HELD", "PAYMENT_PENDING", "CONFIRMED", "RESCHEDULED", "COMPLETED", "CANCELLED",
+  "REFUND_PENDING", "PARTIALLY_REFUNDED", "REFUNDED", "NO_SHOW", "PAYMENT_FAILED", "EXPIRED",
+] as const;
+export type BookingStatus = (typeof BOOKING_STATUSES)[number];
+
+const NEXT: Record<BookingStatus, readonly BookingStatus[]> = {
+  DRAFT: ["SLOT_HELD", "EXPIRED"],
+  SLOT_HELD: ["PAYMENT_PENDING", "EXPIRED", "CANCELLED"],
+  PAYMENT_PENDING: ["CONFIRMED", "PAYMENT_FAILED", "EXPIRED", "CANCELLED", "REFUND_PENDING"],
+  PAYMENT_FAILED: ["PAYMENT_PENDING", "EXPIRED", "CONFIRMED"],
+  // A delayed webhook can report money captured after the hold expired.
+  EXPIRED: ["CONFIRMED", "REFUND_PENDING"],
+  CONFIRMED: ["RESCHEDULED", "COMPLETED", "NO_SHOW", "CANCELLED", "REFUND_PENDING"],
+  RESCHEDULED: ["RESCHEDULED", "COMPLETED", "NO_SHOW", "CANCELLED", "REFUND_PENDING"],
+  COMPLETED: ["REFUND_PENDING"],
+  NO_SHOW: ["REFUND_PENDING"],
+  CANCELLED: ["REFUND_PENDING"],
+  REFUND_PENDING: ["PARTIALLY_REFUNDED", "REFUNDED"],
+  PARTIALLY_REFUNDED: ["REFUND_PENDING"],
+  REFUNDED: [],
+};
+
+export function canTransition(from: BookingStatus, to: BookingStatus): boolean {
+  return NEXT[from].includes(to);
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@bookacall/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./availability": "./src/availability.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "luxon": "^3.6.1"
+  },
+  "devDependencies": {
+    "@types/luxon": "^3.6.2",
+    "@types/node": "^24.0.0",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

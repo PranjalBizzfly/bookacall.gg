@@ -1,0 +1,676 @@
+// BookACall data model (PDF section 16).
+// Money is integer minor units + ISO currency code. All timestamps are UTC (timestamptz).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ProfileVisibility {
+  PUBLIC
+  UNLISTED
+  HIDDEN
+}
+
+enum BookingStatus {
+  DRAFT
+  SLOT_HELD
+  PAYMENT_PENDING
+  CONFIRMED
+  RESCHEDULED
+  COMPLETED
+  CANCELLED
+  REFUND_PENDING
+  PARTIALLY_REFUNDED
+  REFUNDED
+  NO_SHOW
+  PAYMENT_FAILED
+  EXPIRED
+}
+
+enum PaymentStatus {
+  CREATED
+  CAPTURED
+  FAILED
+  PARTIALLY_REFUNDED
+  REFUNDED
+  REVIEW
+}
+
+enum RefundStatus {
+  REQUESTED
+  PROCESSING
+  SUCCEEDED
+  FAILED
+}
+
+enum SettlementModel {
+  COMPANY
+  PLATFORM
+  CONNECTED_ACCOUNT
+}
+
+enum MeetingProvider {
+  GOOGLE_MEET
+  ZOOM
+  MANUAL
+}
+
+enum MeetingStatus {
+  PENDING
+  CREATED
+  FAILED
+  CANCELLED
+}
+
+enum CalendarProvider {
+  GOOGLE
+  OUTLOOK
+}
+
+enum NotificationChannel {
+  EMAIL
+  WHATSAPP
+  SMS
+  IN_APP
+}
+
+model User {
+  id              String    @id @default(uuid()) @db.Uuid
+  email           String    @unique
+  name            String
+  passwordHash    String?
+  googleSubject   String?   @unique
+  emailVerifiedAt DateTime? @db.Timestamptz(3)
+  mfaSecretEnc    String?
+  isSuperAdmin    Boolean   @default(false)
+  failedLogins    Int       @default(0)
+  lockedUntil     DateTime? @db.Timestamptz(3)
+  createdAt       DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime  @updatedAt @db.Timestamptz(3)
+  deletedAt       DateTime? @db.Timestamptz(3)
+
+  sessions    Session[]
+  memberships CompanyMembership[]
+  profile     ConsultantProfile?
+}
+
+model Session {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  tokenHash String    @unique
+  expiresAt DateTime  @db.Timestamptz(3)
+  revokedAt DateTime? @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Company {
+  id                   String    @id @default(uuid()) @db.Uuid
+  slug                 String    @unique
+  name                 String
+  logoKey              String?
+  brandColors          Json?
+  description          String?
+  website              String?
+  contact              Json?
+  country              String    @db.Char(2)
+  defaultCurrency      String    @db.Char(3)
+  timezone             String
+  settlementModel      SettlementModel @default(COMPANY)
+  paymentSettingsEnc   String?
+  notificationSettings Json?
+  requireApproval      Boolean   @default(false)
+  isActive             Boolean   @default(true)
+  createdAt            DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt            DateTime  @updatedAt @db.Timestamptz(3)
+  deletedAt            DateTime? @db.Timestamptz(3)
+
+  memberships   CompanyMembership[]
+  departments   Department[]
+  invitations   Invitation[]
+  roles         Role[]
+  bookings      Booking[]
+  subscriptions CompanySubscription[]
+}
+
+model Department {
+  id        String  @id @default(uuid()) @db.Uuid
+  companyId String  @db.Uuid
+  name      String
+  company   Company @relation(fields: [companyId], references: [id])
+
+  memberships CompanyMembership[]
+
+  @@unique([companyId, name])
+}
+
+model Role {
+  id        String   @id @default(uuid()) @db.Uuid
+  // Null for built-in platform roles.
+  companyId String?  @db.Uuid
+  key       String
+  name      String
+  company   Company? @relation(fields: [companyId], references: [id])
+
+  permissions Permission[]
+  memberships CompanyMembership[]
+
+  @@unique([companyId, key])
+}
+
+model Permission {
+  id    String @id @default(uuid()) @db.Uuid
+  key   String @unique
+  roles Role[]
+}
+
+model CompanyMembership {
+  id           String    @id @default(uuid()) @db.Uuid
+  companyId    String    @db.Uuid
+  userId       String    @db.Uuid
+  roleId       String    @db.Uuid
+  departmentId String?   @db.Uuid
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime  @updatedAt @db.Timestamptz(3)
+  deletedAt    DateTime? @db.Timestamptz(3)
+
+  company    Company     @relation(fields: [companyId], references: [id])
+  user       User        @relation(fields: [userId], references: [id])
+  role       Role        @relation(fields: [roleId], references: [id])
+  department Department? @relation(fields: [departmentId], references: [id])
+
+  @@unique([companyId, userId])
+  @@index([userId])
+}
+
+model Invitation {
+  id         String    @id @default(uuid()) @db.Uuid
+  companyId  String    @db.Uuid
+  email      String
+  roleId     String    @db.Uuid
+  tokenHash  String    @unique
+  expiresAt  DateTime  @db.Timestamptz(3)
+  acceptedAt DateTime? @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+  company    Company   @relation(fields: [companyId], references: [id])
+
+  @@index([companyId, email])
+}
+
+model ConsultantProfile {
+  id               String            @id @default(uuid()) @db.Uuid
+  userId           String            @unique @db.Uuid
+  slug             String            @unique
+  displayName      String
+  photoKey         String?
+  designation      String?
+  companyName      String?
+  bio              String?
+  expertise        String[]
+  categories       String[]
+  languages        String[]
+  yearsExperience  Int?
+  country          String?           @db.Char(2)
+  timezone         String
+  contactEmail     String
+  socialLinks      Json?
+  visibility       ProfileVisibility @default(HIDDEN)
+  cancellationText String?
+  meetingProvider  MeetingProvider   @default(MANUAL)
+  createdAt        DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime          @updatedAt @db.Timestamptz(3)
+  deletedAt        DateTime?         @db.Timestamptz(3)
+
+  user                 User                       @relation(fields: [userId], references: [id])
+  companyProfiles      ConsultantCompanyProfile[]
+  services             ConsultationService[]
+  availabilityRules    AvailabilityRule[]
+  availabilityExcepts  AvailabilityException[]
+  calendarIntegrations CalendarIntegration[]
+  meetingIntegrations  MeetingIntegration[]
+  bookings             Booking[]
+  slotHolds            SlotHold[]
+  reviews              Review[]
+}
+
+model ConsultantCompanyProfile {
+  id           String            @id @default(uuid()) @db.Uuid
+  consultantId String            @db.Uuid
+  companyId    String            @db.Uuid
+  designation  String?
+  visibility   ProfileVisibility @default(HIDDEN)
+  approvedAt   DateTime?         @db.Timestamptz(3)
+  consultant   ConsultantProfile @relation(fields: [consultantId], references: [id])
+
+  @@unique([consultantId, companyId])
+  @@index([companyId])
+}
+
+model ConsultationService {
+  id           String            @id @default(uuid()) @db.Uuid
+  consultantId String            @db.Uuid
+  companyId    String?           @db.Uuid
+  slug         String
+  name         String
+  description  String?
+  intakeForm   Json?
+  isActive     Boolean           @default(true)
+  createdAt    DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime          @updatedAt @db.Timestamptz(3)
+  deletedAt    DateTime?         @db.Timestamptz(3)
+  consultant   ConsultantProfile @relation(fields: [consultantId], references: [id])
+
+  durations ServiceDuration[]
+  bookings  Booking[]
+
+  @@unique([consultantId, slug])
+  @@index([companyId])
+}
+
+model ServiceDuration {
+  id        String              @id @default(uuid()) @db.Uuid
+  serviceId String              @db.Uuid
+  minutes   Int
+  isEnabled Boolean             @default(true)
+  service   ConsultationService @relation(fields: [serviceId], references: [id])
+
+  prices ServicePrice[]
+
+  @@unique([serviceId, minutes])
+}
+
+model ServicePrice {
+  id                String          @id @default(uuid()) @db.Uuid
+  durationId        String          @db.Uuid
+  currency          String          @db.Char(3)
+  amountMinor       Int
+  promoAmountMinor  Int?
+  bookingFeeMinor   Int             @default(0)
+  taxRateBps        Int             @default(0)
+  passGatewayFee    Boolean         @default(false)
+  refundPolicy      Json?
+  duration          ServiceDuration @relation(fields: [durationId], references: [id])
+
+  @@unique([durationId, currency])
+}
+
+model AvailabilityRule {
+  id           String            @id @default(uuid()) @db.Uuid
+  consultantId String            @db.Uuid
+  // ISO weekday, 1 = Monday.
+  weekday      Int
+  startTime    String
+  endTime      String
+  isBreak      Boolean           @default(false)
+  consultant   ConsultantProfile @relation(fields: [consultantId], references: [id])
+
+  @@index([consultantId, weekday])
+}
+
+model AvailabilityException {
+  id           String            @id @default(uuid()) @db.Uuid
+  consultantId String            @db.Uuid
+  date         DateTime          @db.Date
+  reason       String?
+  consultant   ConsultantProfile @relation(fields: [consultantId], references: [id])
+
+  @@unique([consultantId, date])
+}
+
+model CalendarIntegration {
+  id              String            @id @default(uuid()) @db.Uuid
+  consultantId    String            @db.Uuid
+  provider        CalendarProvider
+  accountEmail    String
+  accessTokenEnc  String
+  refreshTokenEnc String
+  syncCursor      String?
+  disconnectedAt  DateTime?         @db.Timestamptz(3)
+  consultant      ConsultantProfile @relation(fields: [consultantId], references: [id])
+
+  events CalendarEvent[]
+
+  @@unique([consultantId, provider, accountEmail])
+}
+
+// External busy blocks and events we create. No titles or descriptions of private events are stored.
+model CalendarEvent {
+  id            String              @id @default(uuid()) @db.Uuid
+  integrationId String              @db.Uuid
+  externalId    String
+  bookingId     String?             @db.Uuid
+  startsAt      DateTime            @db.Timestamptz(3)
+  endsAt        DateTime            @db.Timestamptz(3)
+  integration   CalendarIntegration @relation(fields: [integrationId], references: [id], onDelete: Cascade)
+
+  @@unique([integrationId, externalId])
+  @@index([integrationId, startsAt])
+}
+
+model Customer {
+  id        String   @id @default(uuid()) @db.Uuid
+  email     String   @unique
+  name      String
+  phone     String?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  bookings Booking[]
+}
+
+model Booking {
+  id                 String        @id @default(uuid()) @db.Uuid
+  reference          String        @unique
+  consultantId       String        @db.Uuid
+  companyId          String?       @db.Uuid
+  customerId         String        @db.Uuid
+  serviceId          String        @db.Uuid
+  status             BookingStatus @default(DRAFT)
+  startsAt           DateTime      @db.Timestamptz(3)
+  endsAt             DateTime      @db.Timestamptz(3)
+  consultantTimezone String
+  customerTimezone   String
+  // Snapshot of service, duration, price, tax and policy at booking time (business rule 10).
+  serviceSnapshot    Json
+  amountMinor        Int
+  currency           String        @db.Char(3)
+  topic              String?
+  description        String?
+  answers            Json?
+  manageTokenHash    String        @unique
+  createdAt          DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime      @updatedAt @db.Timestamptz(3)
+
+  consultant   ConsultantProfile   @relation(fields: [consultantId], references: [id])
+  company      Company?            @relation(fields: [companyId], references: [id])
+  customer     Customer            @relation(fields: [customerId], references: [id])
+  service      ConsultationService @relation(fields: [serviceId], references: [id])
+  participants BookingParticipant[]
+  hold         SlotHold?
+  payments     Payment[]
+  meeting      Meeting?
+  review       Review?
+  invoices     Invoice[]
+
+  @@index([consultantId, startsAt])
+  @@index([companyId, startsAt])
+  @@index([customerId])
+}
+
+model BookingParticipant {
+  id        String  @id @default(uuid()) @db.Uuid
+  bookingId String  @db.Uuid
+  email     String
+  name      String
+  booking   Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@unique([bookingId, email])
+}
+
+model SlotHold {
+  id           String            @id @default(uuid()) @db.Uuid
+  consultantId String            @db.Uuid
+  bookingId    String            @unique @db.Uuid
+  startsAt     DateTime          @db.Timestamptz(3)
+  endsAt       DateTime          @db.Timestamptz(3)
+  expiresAt    DateTime          @db.Timestamptz(3)
+  consultant   ConsultantProfile @relation(fields: [consultantId], references: [id])
+  booking      Booking           @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+}
+
+model Payment {
+  id               String        @id @default(uuid()) @db.Uuid
+  bookingId        String        @db.Uuid
+  customerId       String        @db.Uuid
+  consultantId     String        @db.Uuid
+  companyId        String?       @db.Uuid
+  provider         String
+  gatewayOrderId   String
+  gatewayPaymentId String?
+  status           PaymentStatus @default(CREATED)
+  amountMinor      Int
+  currency         String        @db.Char(3)
+  gatewayFeeMinor  Int?
+  taxMinor         Int           @default(0)
+  netMinor         Int?
+  method           String?
+  createdAt        DateTime      @default(now()) @db.Timestamptz(3)
+  capturedAt       DateTime?     @db.Timestamptz(3)
+  booking          Booking       @relation(fields: [bookingId], references: [id])
+
+  refunds PaymentRefund[]
+
+  @@unique([provider, gatewayOrderId])
+  @@unique([provider, gatewayPaymentId])
+  @@index([companyId, createdAt])
+  @@index([consultantId, createdAt])
+}
+
+// Inbound gateway events. The unique key makes webhook processing idempotent.
+model PaymentEvent {
+  id          String    @id @default(uuid()) @db.Uuid
+  provider    String
+  eventId     String
+  type        String
+  payload     Json
+  receivedAt  DateTime  @default(now()) @db.Timestamptz(3)
+  processedAt DateTime? @db.Timestamptz(3)
+
+  @@unique([provider, eventId])
+}
+
+model PaymentRefund {
+  id              String       @id @default(uuid()) @db.Uuid
+  paymentId       String       @db.Uuid
+  amountMinor     Int
+  reason          String?
+  status          RefundStatus @default(REQUESTED)
+  gatewayRefundId String?      @unique
+  requestedById   String?      @db.Uuid
+  createdAt       DateTime     @default(now()) @db.Timestamptz(3)
+  payment         Payment      @relation(fields: [paymentId], references: [id])
+
+  @@index([paymentId])
+}
+
+// Append-only money movements: charges, commissions, fees, refunds, future payouts.
+model LedgerEntry {
+  id          String   @id @default(uuid()) @db.Uuid
+  companyId   String?  @db.Uuid
+  paymentId   String?  @db.Uuid
+  type        String
+  amountMinor Int
+  currency    String   @db.Char(3)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([companyId, createdAt])
+}
+
+model Invoice {
+  id        String   @id @default(uuid()) @db.Uuid
+  number    String   @unique
+  bookingId String   @db.Uuid
+  companyId String?  @db.Uuid
+  data      Json
+  fileKey   String?
+  issuedAt  DateTime @default(now()) @db.Timestamptz(3)
+  booking   Booking  @relation(fields: [bookingId], references: [id])
+
+  @@index([companyId, issuedAt])
+}
+
+model MeetingIntegration {
+  id              String            @id @default(uuid()) @db.Uuid
+  consultantId    String            @db.Uuid
+  provider        MeetingProvider
+  accessTokenEnc  String?
+  refreshTokenEnc String?
+  manualUrlEnc    String?
+  consultant      ConsultantProfile @relation(fields: [consultantId], references: [id])
+
+  @@unique([consultantId, provider])
+}
+
+model Meeting {
+  id              String          @id @default(uuid()) @db.Uuid
+  bookingId       String          @unique @db.Uuid
+  provider        MeetingProvider
+  status          MeetingStatus   @default(PENDING)
+  externalId      String?
+  joinUrl         String?
+  // Private. Never returned to customers.
+  hostStartUrlEnc String?
+  attempts        Int             @default(0)
+  lastError       String?
+  updatedAt       DateTime        @updatedAt @db.Timestamptz(3)
+  booking         Booking         @relation(fields: [bookingId], references: [id])
+
+  @@index([status])
+}
+
+model NotificationTemplate {
+  id        String              @id @default(uuid()) @db.Uuid
+  companyId String?             @db.Uuid
+  key       String
+  channel   NotificationChannel
+  locale    String              @default("en")
+  subject   String?
+  body      String
+
+  notifications Notification[]
+
+  @@unique([companyId, key, channel, locale])
+}
+
+model Notification {
+  id           String               @id @default(uuid()) @db.Uuid
+  templateId   String               @db.Uuid
+  bookingId    String?              @db.Uuid
+  recipient    String
+  // Prevents sending the same reminder twice.
+  dedupeKey    String               @unique
+  scheduledFor DateTime             @db.Timestamptz(3)
+  sentAt       DateTime?            @db.Timestamptz(3)
+  failedAt     DateTime?            @db.Timestamptz(3)
+  template     NotificationTemplate @relation(fields: [templateId], references: [id])
+
+  @@index([scheduledFor, sentAt])
+}
+
+model Review {
+  id           String            @id @default(uuid()) @db.Uuid
+  bookingId    String            @unique @db.Uuid
+  consultantId String            @db.Uuid
+  rating       Int
+  comment      String?
+  isPublished  Boolean           @default(false)
+  createdAt    DateTime          @default(now()) @db.Timestamptz(3)
+  booking      Booking           @relation(fields: [bookingId], references: [id])
+  consultant   ConsultantProfile @relation(fields: [consultantId], references: [id])
+
+  @@index([consultantId])
+}
+
+model IntegrationConnection {
+  id        String   @id @default(uuid()) @db.Uuid
+  companyId String?  @db.Uuid
+  userId    String?  @db.Uuid
+  kind      String
+  configEnc String?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([companyId])
+  @@index([userId])
+}
+
+model ApiKey {
+  id         String    @id @default(uuid()) @db.Uuid
+  companyId  String    @db.Uuid
+  name       String
+  prefix     String
+  keyHash    String    @unique
+  scopes     String[]
+  lastUsedAt DateTime? @db.Timestamptz(3)
+  revokedAt  DateTime? @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@index([companyId])
+}
+
+model WebhookEndpoint {
+  id        String   @id @default(uuid()) @db.Uuid
+  companyId String   @db.Uuid
+  url       String
+  secretEnc String
+  events    String[]
+  isActive  Boolean  @default(true)
+
+  deliveries WebhookDelivery[]
+
+  @@index([companyId])
+}
+
+model WebhookDelivery {
+  id            String          @id @default(uuid()) @db.Uuid
+  endpointId    String          @db.Uuid
+  event         String
+  payload       Json
+  attempts      Int             @default(0)
+  responseCode  Int?
+  nextAttemptAt DateTime?       @db.Timestamptz(3)
+  deliveredAt   DateTime?       @db.Timestamptz(3)
+  createdAt     DateTime        @default(now()) @db.Timestamptz(3)
+  endpoint      WebhookEndpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+
+  @@index([endpointId, createdAt])
+  @@index([nextAttemptAt])
+}
+
+// Prices, commissions and limits are data, never code.
+model SubscriptionPlan {
+  id            String   @id @default(uuid()) @db.Uuid
+  key           String   @unique
+  name          String
+  priceMinor    Int?
+  currency      String?  @db.Char(3)
+  commissionBps Int?
+  limits        Json
+  isActive      Boolean  @default(true)
+
+  subscriptions CompanySubscription[]
+}
+
+model CompanySubscription {
+  id        String           @id @default(uuid()) @db.Uuid
+  companyId String           @db.Uuid
+  planId    String           @db.Uuid
+  status    String
+  startsAt  DateTime         @db.Timestamptz(3)
+  endsAt    DateTime?        @db.Timestamptz(3)
+  company   Company          @relation(fields: [companyId], references: [id])
+  plan      SubscriptionPlan @relation(fields: [planId], references: [id])
+
+  @@index([companyId])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  companyId String?  @db.Uuid
+  actorId   String?  @db.Uuid
+  action    String
+  target    String
+  metadata  Json?
+  ip        String?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([companyId, createdAt])
+}
