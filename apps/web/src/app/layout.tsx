@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/sections";
 import { SITE_URL } from "@/content";
 import "./globals.css";
 import { Effects } from "@/components/motion";
+import { SalesforgeTracking } from "@/lib/salesforge/tracking";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <a href="#main" className="sr-only focus:not-sr-only">Skip To Content</a>
         <Effects />
+        <SalesforgeTracking />
         <PageTools />
         <Navbar />
         <main id="main">{children}</main>

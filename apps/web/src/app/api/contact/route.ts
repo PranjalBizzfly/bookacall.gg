@@ -1,8 +1,7 @@
-import { checkLead } from "@/lib/lead";
+import { after } from "next/server";
+import { handleContact } from "@/lib/contact-handler";
 
 export async function POST(request: Request) {
-  const errors = checkLead(await request.json().catch(() => null));
-  if (Object.keys(errors).length) return Response.json({ errors }, { status: 400 });
-  // No mail service or database is connected, so nothing is stored or sent. The form says so.
-  return Response.json({ ok: true, delivered: false });
+  // The visitor gets the answer first; the lead goes to Salesforge after the response is sent.
+  return handleContact(request, { background: (task) => after(task) });
 }

@@ -7,13 +7,15 @@
     "build": "next build",
     "start": "next start",
     "test": "vitest run",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "salesforge:test": "node --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/salesforge-test-lead.mts"
   },
   "dependencies": {
     "@bookacall/core": "workspace:*",
     "next": "16.5.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "standardwebhooks": "^1.4.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",

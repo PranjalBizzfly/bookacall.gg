@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent, type KeyboardEvent } from "react";
 import { DEFAULT_COUNTRY, findCountry, searchCountries } from "@/lib/countries";
+import { salesforgeTracking } from "@/lib/salesforge/tracking";
 import { checkField, checkLead, FIELDS, TOPICS, type Errors, type Field, type Lead } from "@/lib/lead";
 
 const EMPTY: Lead = { name: "", email: "", country: DEFAULT_COUNTRY, phone: "", company: "", website: "", topic: "", message: "" };
@@ -85,9 +86,9 @@ export function ContactForm() {
     if (show(checkLead(lead))) return;
     setBusy(true);
     try {
-      const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) });
+      const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lead, tracking: salesforgeTracking() }) });
       const result = await response.json();
-      if (response.ok) setStatus("Your details passed all checks. Message delivery is not connected yet, so nothing was sent or saved.");
+      if (response.ok) { setStatus("Thank you. Your message has been sent, and we will get back to you soon."); setLead(EMPTY); setTouched({}); }
       else show(result.errors ?? {});
     } catch {
       setStatus("The form could not be checked. Please try again.");
@@ -124,7 +125,7 @@ export function ContactForm() {
         {error("topic")}
       </div>
       <div><label htmlFor="message">Message</label><textarea {...props("message")} rows={5} />{error("message")}</div>
-      <button type="submit" className="btn" disabled={busy}>{busy ? "Checking" : "Send Message"}</button>
+      <button type="submit" className="btn" disabled={busy}>{busy ? "Sending" : "Send Message"}</button>
       <p role="status" className="text-sm text-muted">{status}</p>
     </form>
   );
